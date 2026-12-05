@@ -1,0 +1,49 @@
+name: Bug 报告
+description: 报告可复现的功能、视觉或性能问题
+title: "[Bug] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: 感谢你帮助改进项目。请提供可复现步骤；不要上传令牌、Cookie 或个人数据。
+  - type: dropdown
+    id: area
+    attributes:
+      label: 影响区域
+      options: [展厅 - 揭幕, 展厅 - 车漆, 展厅 - 结构, 游戏 - 驾驶手感, 游戏 - 比赛逻辑, 游戏 - 视角, 街景与人物, 音效, 移动端, 构建与素材安装, 其他]
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: 1. 打开…\n2. 点击…\n3. 观察到…
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 预期与实际结果
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 环境
+      description: 操作系统、浏览器版本、GPU、屏幕分辨率、项目提交号
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 控制台、截图或性能数据
+      description: 请附控制台异常、网络 404、截图，或相同条件下的 FPS / draw calls / triangles 对比。
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 提交前检查
+      options:
+        - label: 我已搜索现有 Issue，确认不是重复报告。
+          required: true
+        - label: 我使用 npm run setup 补齐了本地素材，并执行过 npm run check。
+          required: true

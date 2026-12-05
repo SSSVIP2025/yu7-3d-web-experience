@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 贡献工作流
+    url: https://github.com/SSSVIP2025/yu7-3d-web-experience/blob/main/CONTRIBUTING.md
+    about: 第一次参与前，请先阅读开发、测试与素材许可说明。
+  - name: 安全漏洞
+    url: https://github.com/SSSVIP2025/yu7-3d-web-experience/security/policy
+    about: 涉及漏洞或敏感信息时，请按安全策略进行私密报告。

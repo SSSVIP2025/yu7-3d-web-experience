@@ -1,0 +1,21 @@
+node_modules/
+dist/
+*.log
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example
+
+# Generated single-file game entry points
+/drift.html
+/public/drift.html
+
+# Third-party assets are fetched locally, not redistributed by this repository.
+/public/models/*.glb
+/public/animations/*.glb
+
+# Local diagnostics and capture artifacts
+/final-pedestrian.png
+/targeted-report.json
+/docs/playwright-report/
