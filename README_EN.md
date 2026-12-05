@@ -6,6 +6,13 @@
 
 An unofficial, browser-native Three.js experience featuring a Xiaomi YU7 launch-style showroom and a night driving / drifting game around a stylized Chengdu Financial City loop. Both modes are interactive real-time 3D, not prerecorded video.
 
+## Play online
+
+- [Open the YU7 showroom](https://sssvip2025.github.io/yu7-3d-web-experience/)
+- [Play Chengdu Night Drift](https://sssvip2025.github.io/yu7-3d-web-experience/drift.html)
+
+No Node.js installation, account or client download is required. The first visit loads approximately 30–40 MiB of models and textures. Use a modern WebGL 2 capable browser with hardware acceleration enabled. The Pages workflow fetches runtime models during the build and publishes a static site; third-party asset terms remain unchanged.
+
 ## Highlights
 
 - Scroll-driven car-cover reveal and cinematic cameras.

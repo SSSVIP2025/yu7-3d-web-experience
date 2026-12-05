@@ -10,7 +10,7 @@
     "type": "git",
     "url": "https://github.com/SSSVIP2025/yu7-3d-web-experience.git"
   },
-  "homepage": "https://github.com/SSSVIP2025/yu7-3d-web-experience",
+  "homepage": "https://sssvip2025.github.io/yu7-3d-web-experience/",
   "engines": {
     "node": "^20.19.0 || >=22.12.0"
   },
