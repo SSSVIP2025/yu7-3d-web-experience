@@ -10,7 +10,7 @@
 
 从实时 3D 展厅选择小米 YU7 GT、法拉利 Purosangue 或尚界 Z7 Ultra，驶入成都金融城城市环线。V2 加入五种天气、四种声浪、数字孪生共驾及带双手转向的驾驶席。
 
-## 已发布的 V1 演示
+## 在线试玩 V2
 
 - [进入 YU7 光影展厅](https://sssvip2025.github.io/yu7-3d-web-experience/)
 - [直接游玩交子夜行](https://sssvip2025.github.io/yu7-3d-web-experience/drift.html)

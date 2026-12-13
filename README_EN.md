@@ -1,6 +1,6 @@
 # YU7 Light & Drift
 
-**V2.0.0** adds three selectable cars, five weather presets, digital-twin driving assist, cockpit steering animation and reactive nitrous audio. The public links below point to the previously deployed V1. See the [V2 handoff](HANDOFF.md) for local setup and validation.
+**V2.0.0** adds three selectable cars, five weather presets, digital-twin driving assist, cockpit steering animation and reactive nitrous audio. The public links below point to the deployed V2 online demo. See the [V2 handoff](HANDOFF.md) for local setup and validation.
 
 [中文说明](README.md) · [Contributing](CONTRIBUTING.md) · [Asset notices](CREDITS.md)
 
