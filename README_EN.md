@@ -4,9 +4,11 @@
 
 [中文说明](README.md) · [Contributing](CONTRIBUTING.md) · [Asset notices](CREDITS.md)
 
-![Project preview](docs/images/social-preview.jpg)
+![Jiaozi Racing V2 showroom and city driving](docs/images/v2-homepage.jpg)
 
 An unofficial, browser-native Three.js experience featuring a Xiaomi YU7 launch-style showroom and a night driving / drifting game around a stylized Chengdu Financial City loop. Both modes are interactive real-time 3D, not prerecorded video.
+
+![All three selectable cars at the same rainy-night starting grid on Jiaozi Avenue](docs/images/three-car-entry.jpg)
 
 ## Play online
 

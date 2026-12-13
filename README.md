@@ -6,9 +6,11 @@
 
 [English](README_EN.md) · [贡献指南](CONTRIBUTING.md) · [素材与许可](CREDITS.md) · [更新日志](CHANGELOG.md) · [V2 交接](HANDOFF.md)
 
-![项目预览](docs/images/social-preview.jpg)
+![交子竞速 V2 光影展厅与城市竞速](docs/images/v2-homepage.jpg)
 
 从实时 3D 展厅选择小米 YU7 GT、法拉利 Purosangue 或尚界 Z7 Ultra，驶入成都金融城城市环线。V2 加入五种天气、四种声浪、数字孪生共驾及带双手转向的驾驶席。
+
+![三款车型在交子大道雨夜起点的实时游戏入场画面](docs/images/three-car-entry.jpg)
 
 ## 在线试玩 V2
 
