@@ -34,17 +34,13 @@ export function loadCityAssets() {
   if (!promise) {
     promise = (async () => {
       const [asphaltColor, asphaltNormal, asphaltRoughness, pavementColor, pavementNormal, pavementRoughness,
-        facadeColor, facadeNormal, facadeRoughness, facadeEmission, su7, gclass, michelle, soldier] = await Promise.all([
+        su7, gclass, michelle, soldier] = await Promise.all([
         loadTexture('textures/asphalt/color.jpg', true),
         loadTexture('textures/asphalt/normal.jpg'),
         loadTexture('textures/asphalt/roughness.jpg'),
         loadTexture('textures/pavement/color.jpg', true),
         loadTexture('textures/pavement/normal.jpg'),
         loadTexture('textures/pavement/roughness.jpg'),
-        loadTexture('textures/facade/Facade017_1K-JPG_Color.jpg', true),
-        loadTexture('textures/facade/Facade017_1K-JPG_NormalGL.jpg'),
-        loadTexture('textures/facade/Facade017_1K-JPG_Roughness.jpg'),
-        loadTexture('textures/facade/Facade017_1K-JPG_Emission.jpg', true),
         gltfLoader.loadAsync(assetUrl('models/su7-game.glb')),
         gltfLoader.loadAsync(assetUrl('models/gclass-game.glb')),
         gltfLoader.loadAsync(assetUrl('animations/Michelle-game.glb')),
@@ -55,7 +51,6 @@ export function loadCityAssets() {
       return {
         asphalt: repeated({ map: asphaltColor, normalMap: asphaltNormal, roughnessMap: asphaltRoughness }, 0.075),
         pavement: repeated({ map: pavementColor, normalMap: pavementNormal, roughnessMap: pavementRoughness }, 0.18),
-        facade: { map: facadeColor, normalMap: facadeNormal, roughnessMap: facadeRoughness, emissiveMap: facadeEmission },
         vehicles: { su7: su7.scene, gclass: gclass.scene },
         people: { michelle: michelle.scene, soldier: soldier.scene, walk, idle },
       };
@@ -80,7 +75,6 @@ function cloneMaterials(object) {
 }
 
 const headlightMaterial = new THREE.MeshStandardMaterial({ color: 0xe7f3ff, emissive: 0xcfeaff, emissiveIntensity: 3.2, roughness: 0.18, toneMapped: false });
-const tailMaterial = new THREE.MeshStandardMaterial({ color: 0xff253c, emissive: 0xff102c, emissiveIntensity: 2.8, roughness: 0.24, toneMapped: false });
 
 // Vehicle GLBs use different authoring axes. Normalize their real mesh, then
 // merge static pieces by material so a detailed traffic car is not 300 draws.
@@ -139,21 +133,20 @@ export function createVehicleInstance(source, { paint = 0x73818d, length = 4.85,
   const originals = [];
   model.traverse((child) => {
     if (!child.isMesh || Array.isArray(child.material)) return;
-    const key = child.material.uuid;
+    const key = child.material.uuid + (child.geometry.index ? '-indexed' : '-flat');
     if (!batches.has(key)) batches.set(key, { material: child.material, geometries: [] });
     const geometry = child.geometry.clone();
     geometry.applyMatrix4(new THREE.Matrix4().multiplyMatrices(inverse, child.matrixWorld));
-    const nonIndexed = geometry.index ? geometry.toNonIndexed() : geometry;
-    if (nonIndexed !== geometry) geometry.dispose();
+    if (!geometry.attributes.normal) geometry.computeVertexNormals();
     // All market car geometries have position/normal/uv; dropping auxiliary
     // attributes makes material merging deterministic.
-    for (const name of Object.keys(nonIndexed.attributes)) {
-      if (!['position', 'normal', 'uv'].includes(name)) nonIndexed.deleteAttribute(name);
+    for (const name of Object.keys(geometry.attributes)) {
+      if (!['position', 'normal', 'uv'].includes(name)) geometry.deleteAttribute(name);
     }
-    if (!nonIndexed.attributes.uv) {
-      nonIndexed.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(nonIndexed.attributes.position.count * 2), 2));
+    if (!geometry.attributes.uv) {
+      geometry.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(geometry.attributes.position.count * 2), 2));
     }
-    batches.get(key).geometries.push(nonIndexed);
+    batches.get(key).geometries.push(geometry);
     originals.push(child);
   });
   for (const child of originals) child.removeFromParent();
@@ -194,16 +187,25 @@ export function createVehicleFleet(world, source, count, { length = 4.9, colors 
     batches.push({ source: mesh, instances });
   });
   const matrix = new THREE.Matrix4();
-  const hidden = new THREE.Matrix4().makeScale(0, 0, 0);
+  const visible=[]
+  const palette=groups.map((_,i)=>new THREE.Color(colors[i]??0xffffff))
   function sync() {
-    groups.forEach((group) => group.updateMatrixWorld(true));
-    for (const batch of batches) {
-      for (let i = 0; i < count; i++) {
-        if (groups[i].visible) matrix.multiplyMatrices(groups[i].matrixWorld, batch.source.matrixWorld);
-        else matrix.copy(hidden);
-        batch.instances.setMatrixAt(i, matrix);
+    visible.length=0
+    groups.forEach((group,i)=>{
+      if(group.visible){group.updateMatrixWorld(true);visible.push(i)}
+    })
+    for(const batch of batches){
+      const mesh=batch.instances
+      mesh.count=visible.length
+      mesh.visible=mesh.count>0
+      for(let j=0;j<visible.length;j++){
+        const i=visible[j]
+        matrix.multiplyMatrices(groups[i].matrixWorld,batch.source.matrixWorld)
+        mesh.setMatrixAt(j,matrix)
+        if(mesh.instanceColor)mesh.setColorAt(j,palette[i])
       }
-      batch.instances.instanceMatrix.needsUpdate = true;
+      if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true
+      mesh.instanceMatrix.needsUpdate=true
     }
   }
   sync();

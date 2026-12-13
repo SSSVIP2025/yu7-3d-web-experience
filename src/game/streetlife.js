@@ -27,7 +27,7 @@ function createTraffic(world, path, rand, assets) {
     fleets.push(fleet);
     typed.forEach((spec, index) => {
       traffic.push({
-        ...spec, group: fleet.groups[index],
+        ...spec, start:spec.progress, group: fleet.groups[index],
         radius: isSUV ? 2.75 : 2.65,
         x: 0, z: 0, pathLength, pose: {},
       });
@@ -39,17 +39,29 @@ function createTraffic(world, path, rand, assets) {
 
 function createPedestrians(world, path, rand, assets) {
   const walkers = [];
-  const count = 28;
+  const count = 58;
+  const parasol=new THREE.SphereGeometry(.57,12,5,0,TAU,0,1.34)
+  parasol.scale(1,.5,1)
+  const stem=new THREE.CylinderGeometry(.009,.009,.91,6)
+  const handle=new THREE.MeshStandardMaterial({color:0x313747})
+  const fabrics=[0xe8604e,0xe6a530,0x305f93,0x565680].map(color=>new THREE.MeshStandardMaterial({color,side:THREE.DoubleSide}))
+
   for (let i = 0; i < count; i++) {
     const character = createPedestrianInstance(assets.people, i);
     world.add(character.root);
+    const umbrella=new THREE.Group()
+    umbrella.add(new THREE.Mesh(parasol,fabrics[i%4]))
+    const stick=new THREE.Mesh(stem,handle);stick.position.set(.23,-.24,0)
+    umbrella.add(stick);umbrella.position.set(.05,1.82+(i%7)*.025,-.09)
+    character.root.add(umbrella)
     walkers.push({
+      umbrella,
       ...character,
       progress: rand(),
-      speed: 0.95 + rand() * 0.5,
+      speed: character.walking ? 1.05 + rand() * 0.51 : 0,
       direction: i % 2 ? 1 : -1,
       offset: (i % 4 < 2 ? 1 : -1) * (20.0 + rand() * 2.2),
-      ring: i >= 21,
+      ring: i >= 50,
       ringAngle: rand() * TAU,
       ringRadius: 47.0 + rand() * 4.8,
     });
@@ -57,6 +69,7 @@ function createPedestrians(world, path, rand, assets) {
   function update(dt, focus) {
     for (const person of walkers) {
       let x, z, tx, tz;
+      person.umbrella.visible=focus?.climate==='雨夜'||focus?.climate==='冰雹'
       if (person.ring) {
         person.ringAngle = (person.ringAngle + person.direction * person.speed * dt / person.ringRadius + TAU) % TAU;
         x = JIAOZI_RING.x + Math.cos(person.ringAngle) * person.ringRadius;
@@ -65,30 +78,30 @@ function createPedestrians(world, path, rand, assets) {
         tz = Math.cos(person.ringAngle) * person.direction;
       } else {
         person.progress = (person.progress + person.direction * person.speed * dt / (path.length * 4) + 1) % 1;
-        const p = path[Math.floor(person.progress * path.length) % path.length];
+        const p = pathPose(path,person.progress,0,false,person.pose??={});
         x = p.x - p.tz * person.offset;
         z = p.z + p.tx * person.offset;
         tx = p.tx * person.direction;
         tz = p.tz * person.direction;
       }
-      person.root.position.set(x, person.ring ? JIAOZI_RING.deckY + 0.02 : 0.075, z);
+      person.root.position.set(x, person.ring ? JIAOZI_RING.deckY + 0.08 + Math.sin(person.ringAngle*2)*.18 : 0.075, z);
       // Mixamo walking clips face local -Z; align that forward axis with travel.
       person.root.rotation.y = Math.atan2(tx, tz) + Math.PI;
-      person.root.visible = !focus || Math.hypot(x - focus.x, z - focus.z) < 175;
-      if (person.root.visible) person.mixer.update(dt * (person.walking ? 0.9 + person.speed * 0.12 : 0.7));
+      person.root.visible = !focus || Math.hypot(x - focus.x, z - focus.z) < 105;
+      if (person.root.visible) person.mixer.update(dt * (person.walking ? person.speed / 1.34 : 0.7));
     }
   }
   let hips;
-  walkers[0].root.traverse((object) => { if (!hips && object.isBone && /Hips/i.test(object.name)) hips = object; });
+  walkers[1].root.traverse((object) => { if (!hips && object.isBone && /Hips/i.test(object.name)) hips = object; });
   return {
     update, count,
-    sample: () => walkers[0].root.position.toArray(),
+    sample: () => walkers[1].root.position.toArray(),
     boneSample: () => hips?.quaternion.toArray() || [],
   };
 }
 
 function createCyclists(world, path, rand) {
-  const count = 8;
+  const count = 14;
   const riders = Array.from({ length: count }, (_, i) => ({
     progress: (i + 0.35) / count,
     speed: 3.6 + rand() * 1.6,
@@ -132,7 +145,7 @@ function createCyclists(world, path, rand) {
     for (let i = 0; i < count; i++) {
       const rider = riders[i];
       rider.progress = (rider.progress + rider.direction * rider.speed * dt / (path.length * 4) + 1) % 1;
-      const p = path[Math.floor(rider.progress * path.length) % path.length];
+      const p = pathPose(path,rider.progress,0,false,rider.pose??={});
       const x = p.x - p.tz * rider.offset;
       const z = p.z + p.tx * rider.offset;
       const yaw = Math.atan2(p.tx * rider.direction, p.tz * rider.direction);
@@ -189,16 +202,18 @@ export function createStreetLife(world, path, rand, assets) {
       const pose = pathPose(path, car.progress, car.lane, car.reverse, car.pose);
       car.group.position.set(pose.x, 0.025, pose.z);
       car.group.rotation.y = pose.yaw;
-      car.group.visible = !focus || Math.hypot(pose.x - focus.x, pose.z - focus.z) < 240;
+      car.group.visible = !focus || Math.hypot(pose.x - focus.x, pose.z - focus.z) < 175;
       car.x = pose.x; car.z = pose.z;
     }
+  }
+  function present(dt,focus){
     trafficSystem.sync();
     pedestrians.update(dt, focus);
     cyclists.update(dt, time);
   }
-  update(0);
+  update(0);present(0);
   return {
-    traffic,
+    traffic,present,
     update,
     stats: { pedestrians: pedestrians.count, cyclists: cyclists.count, trafficVehicles: traffic.length },
     sample: () => ({ pedestrian: pedestrians.sample(), pedestrianBone: pedestrians.boneSample(), cyclist: cyclists.sample(), vehicle: [traffic[0].x, traffic[0].z] }),

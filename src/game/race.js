@@ -18,8 +18,9 @@ export function createRace(world) {
   const gclassFleet = createVehicleFleet(world.group, world.assets.vehicles.gclass, 1, {
     length: 4.82, colors: [configs[1].paint],
   });
+  const groups = [su7Fleet.groups[0], gclassFleet.groups[0], su7Fleet.groups[1]];
   const rivals = configs.map((config, index) => ({
-    ...config, group: new THREE.Object3D(), index, distance: 10 + index * 7, speed: 0,
+    ...config, group: groups[index], index, distance: 10 + index * 7, speed: 0,
     x: 0, z: 0, radius: 2.7, nearMissCooldown: 0, finished: false,
     currentPose: {}, aheadPose: {},
   }));
@@ -27,7 +28,6 @@ export function createRace(world) {
   function update(dt) {
     time += dt;
     for (const rival of rivals) {
-      rival.nearMissCooldown = Math.max(0, rival.nearMissCooldown - dt);
       const current = pathPose(path, rival.distance / pathLength, rival.lane, false, rival.currentPose);
       const ahead = pathPose(path, (rival.distance + 18) / pathLength, rival.lane, false, rival.aheadPose);
       const bend = Math.acos(clamp(current.tx * ahead.tx + current.tz * ahead.tz, -1, 1));
@@ -44,9 +44,9 @@ export function createRace(world) {
       rival.group.rotation.z = THREE.MathUtils.damp(rival.group.rotation.z, bend * .035 * (rival.index % 2 ? 1 : -1), 4, dt);
       rival.boosting = boosting;
     }
-    su7Fleet.groups[0].copy(rivals[0].group);
-    su7Fleet.groups[1].copy(rivals[2].group);
-    gclassFleet.groups[0].copy(rivals[1].group);
+  }
+  function present(focus){
+    for(const r of rivals)r.group.visible=!focus||Math.hypot(r.x-focus.x,r.z-focus.z)<220
     su7Fleet.sync();
     gclassFleet.sync();
   }
@@ -54,11 +54,12 @@ export function createRace(world) {
     time = 0;
     rivals.forEach((rival, index) => {
       rival.distance = 10 + index * 7;
+      rival.group.rotation.set(0,0,0);
       rival.speed = 0;
       rival.finished = false;
       rival.nearMissCooldown = 0;
     });
-    update(0);
+    update(0);present();
   }
   function playerDistance(lapsDone, progress) {
     return lapsDone * pathLength + progress * pathLength;
@@ -68,5 +69,5 @@ export function createRace(world) {
     return 1 + rivals.filter((rival) => rival.distance > player).length;
   }
   reset();
-  return { rivals, update, reset, rank, playerDistance, pathLength };
+  return { rivals, update, present, reset, rank, playerDistance, pathLength };
 }

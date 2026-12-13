@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090b0f">
   <link rel="icon" href="data:,">
-  <meta name="description" content="YU7 实时 3D 光影展厅：滚动揭幕、五色车漆、结构展示与成都夜间漂移体验。">
-  <title>YU7 · 光影展厅</title>
+  <meta name="description" content="交子竞速，三车互动展厅、性能参数与成都交子大道夜间竞速。">
+  <title>交子竞速 · 车辆展厅</title>
   <style>
     :root{color-scheme:dark;--bg:oklch(0.13 0.012 255);--ink:oklch(0.96 0.008 250);--muted:oklch(0.72 0.015 250);--line:oklch(0.42 0.018 250 / .45);--accent:oklch(0.86 0.07 220);--panel:oklch(0.16 0.014 255 / .72)}
     *{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--bg)}body{margin:0;color:var(--ink);background:radial-gradient(circle at 62% 42%,#28303a 0,#11151b 38%,#090b0f 78%);font-family:"MiSans","PingFang SC","Microsoft YaHei",sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden}button,a{-webkit-tap-highlight-color:transparent}button{font:inherit;color:inherit;cursor:pointer}a{color:inherit;text-decoration:none;cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
@@ -18,18 +18,19 @@
     .structure .sticky{justify-content:flex-end}.structure .copy{max-width:330px}.structure-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}.btn{min-height:46px;padding:0 20px;border:1px solid var(--line);border-radius:3px;background:var(--panel);backdrop-filter:blur(16px);display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:13px;letter-spacing:.08em;transition:background .2s,border-color .2s,transform .2s}.btn:hover{background:oklch(0.25 0.02 250 / .86);border-color:var(--muted)}.btn:active{transform:scale(.98)}.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}.btn.primary:hover{background:var(--accent)}.btn svg{width:16px;height:16px}.drive-link{pointer-events:auto;margin-top:14px}.control-hint{font-size:11px;color:var(--muted);letter-spacing:.08em;margin-top:16px}
     .bottom{position:fixed;z-index:6;bottom:max(22px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(330px,55vw);display:grid;justify-items:center;gap:12px;pointer-events:none}.progress-track{height:1px;width:100%;background:rgba(255,255,255,.18);overflow:hidden}.progress-fill{height:100%;width:100%;background:var(--ink);transform:scaleX(0);transform-origin:left}.scroll-cue{border:0;background:transparent;color:var(--muted);font-size:10px;letter-spacing:.22em;display:flex;align-items:center;gap:8px;pointer-events:auto;padding:4px 12px}.scroll-cue svg{width:14px;height:14px;animation:cue 1.8s ease-in-out infinite}@keyframes cue{50%{transform:translateY(-4px)}}.chapter-count{font-size:10px;color:var(--muted);letter-spacing:.18em}
     #loading{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#252c34,#090b0f 65%);transition:opacity .5s;pointer-events:none}#loading.done{opacity:0}.loader{text-align:center}.loader-mark{font-size:28px;letter-spacing:.35em;margin-bottom:20px}.loader-line{width:160px;height:1px;background:rgba(255,255,255,.15);overflow:hidden}.loader-line::after{content:"";display:block;width:60%;height:100%;background:var(--accent);animation:load 1.2s ease-in-out infinite}@keyframes load{from{transform:translateX(-110%)}to{transform:translateX(180%)}}.loader p{font-size:11px;color:var(--muted);letter-spacing:.2em;margin-top:16px}#fallback{display:none;position:fixed;inset:0;z-index:30;place-items:center;background:#0d1117;padding:32px;text-align:center}#fallback p{max-width:36em;color:var(--muted)}
-    body.menu-open{overflow:hidden}.showroom-menu{position:fixed;inset:0;z-index:12;display:none;align-items:center;padding:clamp(28px,6vw,88px);background:linear-gradient(90deg,rgba(7,10,14,.96),rgba(7,10,14,.70) 48%,rgba(7,10,14,.18));backdrop-filter:blur(3px)}.showroom-menu.visible{display:flex}.menu-panel{width:min(570px,100%);pointer-events:auto}.menu-panel h2{font-size:clamp(48px,6vw,82px);letter-spacing:-.05em}.menu-lead{max-width:34em;margin:22px 0 28px;color:var(--muted);font-size:15px;line-height:1.85}.showroom-chapters{display:grid;gap:10px}.showroom-chapter{width:100%;min-height:72px;padding:14px 18px;border:1px solid var(--line);border-radius:4px;background:var(--panel);display:grid;grid-template-columns:44px 1fr;gap:2px 14px;text-align:left;backdrop-filter:blur(16px);transition:background .2s,border-color .2s,transform .2s}.showroom-chapter:hover{background:oklch(0.25 0.02 250 / .9);border-color:var(--accent);transform:translateX(4px)}.showroom-chapter:active{transform:translateX(2px) scale(.995)}.showroom-chapter .chapter-number{grid-row:1/3;align-self:center;font-size:24px;font-weight:300;color:var(--accent)}.showroom-chapter strong{font-size:16px;font-weight:550;letter-spacing:.08em}.showroom-chapter small{color:var(--muted);font-size:12px}.menu-guide{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:24px;color:var(--muted);font-size:11px}.menu-drive{display:inline-flex;margin-top:24px;min-height:46px;align-items:center;color:var(--ink);font-size:13px;border-bottom:1px solid var(--line)}.menu-drive:hover{border-color:var(--accent);color:var(--accent)}
+    body.menu-open{overflow:hidden}
     @media(max-width:700px){.topbar{top:20px}.top-meta{display:none}.chapter-nav{right:18px}.chapter-nav button{font-size:0;padding-left:8px}.sticky{padding:96px 28px 132px;align-items:flex-start}.copy{max-width:270px}.intro .copy{margin-top:5vh}h1{font-size:54px}h2{font-size:44px}.subtitle{font-size:14px;max-width:250px}.specs{gap:18px;margin-top:24px}.specs strong{font-size:15px}.chapter.paint .sticky{align-items:flex-end}.paint .copy{padding-bottom:7vh}.structure .sticky{justify-content:flex-start;align-items:flex-end}.structure .copy{padding-bottom:6vh}.bottom{width:52vw;left:50%}.vignette{background:linear-gradient(0deg,rgba(7,9,12,.76),transparent 48%,rgba(7,9,12,.25))}}
-    @media(max-aspect-ratio:3/4){.showroom-menu{align-items:flex-end;padding:48px 44px max(54px,env(safe-area-inset-bottom));background:linear-gradient(0deg,rgba(7,10,14,.98),rgba(7,10,14,.82) 56%,rgba(7,10,14,.20))}.menu-panel{width:100%}.menu-panel h2{font-size:64px}.menu-lead{font-size:15px;margin:18px 0 22px}.showroom-chapter{min-height:76px}.menu-guide{margin-top:20px}.topbar{left:30px;right:30px}.chapter-nav{right:24px}.sticky{padding-left:42px;padding-right:42px}.copy{max-width:360px}.intro .copy{margin-top:4vh}.subtitle{max-width:320px}.structure .copy{max-width:360px}.bottom{width:46vw}}
+    @media(max-aspect-ratio:3/4){ .topbar{left:30px;right:30px}.chapter-nav{right:24px}.sticky{padding-left:42px;padding-right:42px}.copy{max-width:360px}.intro .copy{margin-top:4vh}.subtitle{max-width:320px}.structure .copy{max-width:360px}.bottom{width:46vw}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
   </style>
+  <link rel="stylesheet" href="./src/showroom.css">
 </head>
 <body class="menu-open">
-  <div id="stage" role="img" aria-label="可交互的 YU7 三维汽车展厅"></div>
+  <div id="stage" role="img" aria-label="交子竞速三维汽车展厅"></div>
   <div class="vignette"></div>
   <header class="topbar">
-    <div class="model-name">YU7</div>
-    <div class="top-meta"><span class="live-dot"></span><span>REALTIME 3D · 光影发布</span></div>
+    <button class="model-name" id="choose-car" type="button">‹　返回选车</button>
+    <div class="top-meta"><span class="live-dot"></span><span>交子竞速</span></div>
   </header>
   <nav class="chapter-nav" aria-label="展厅章节">
     <button type="button" data-goto="intro" aria-current="true">开场展示</button>
@@ -42,7 +43,7 @@
         <div class="kicker">开场展示 · INTRO</div>
         <h1>以光，<br>揭幕。</h1>
         <p class="subtitle">长车头与宽体姿态，在流动的顶光中逐渐显现。继续滚动，让车罩滑落，靠近每一处曲面。</p>
-        <div class="specs"><div><strong>5.00 m</strong><span>车长比例</span></div><div><strong>3.00 m</strong><span>轴距比例</span></div><div><strong>360°</strong><span>实时渲染</span></div></div>
+        <div class="specs" id="intro-data"></div>
       </div></div>
     </section>
     <section class="chapter paint" id="paint" data-chapter="1">
@@ -63,28 +64,40 @@
       <div class="sticky"><div class="copy">
         <div class="kicker">结构展示 · STRUCTURE</div>
         <h2>层层展开，<br>秩序可见。</h2>
-        <p class="subtitle">车身覆盖件、座舱、电池与驱动单元有序分离。拖动旋转，滚轮缩放，或一键平滑还原。</p>
+        <p class="subtitle"><span id="parts-hint"></span>拖动旋转，滚轮缩放，或一键平滑还原。</p>
         <div class="structure-actions">
           <button class="btn" id="explode-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3v18M3 12h18M8 7l4-4 4 4M8 17l4 4 4-4M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg>展开结构</button>
           <button class="btn" id="assemble-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>平滑还原</button>
         </div>
         <div class="control-hint">拖动 360° 旋转 · 滚轮 / 双指缩放</div>
-        <a class="btn primary drive-link" href="./drift.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 17h14M6 17l1-7h10l1 7M8 10l1-4h6l1 4M8 20v-3M16 20v-3"/><path d="M9 14h.01M15 14h.01"/></svg>驶出展厅 · 成都夜行</a>
+        <a class="btn primary drive-link" href="./drift.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 17h14M6 17l1-7h10l1 7M8 10l1-4h6l1 4M8 20v-3M16 20v-3"/><path d="M9 14h.01M15 14h.01"/></svg>进入交子竞速</a>
       </div></div>
     </section>
   </main>
   <section class="showroom-menu visible" id="showroom-menu" aria-labelledby="showroom-menu-title">
-    <div class="menu-panel">
-      <div class="kicker">REALTIME 3D · 交互式发布会</div>
-      <h2 id="showroom-menu-title">YU7 光影展厅</h2>
-      <p class="menu-lead">从整车揭幕到五色车漆，再到结构展开。选择章节进入同一个实时 3D 场景，也可以直接驶往成都金融城夜间环线。</p>
-      <div class="showroom-chapters" role="group" aria-label="选择展厅章节">
-        <button class="showroom-chapter" type="button" data-start-chapter="0"><span class="chapter-number">01</span><strong>开场展示</strong><small>滚动揭开流体车罩，切换细节与整车镜头</small></button>
-        <button class="showroom-chapter" type="button" data-start-chapter="1"><span class="chapter-number">02</span><strong>车漆选择</strong><small>点击五种色板，实时比较金属清漆反射</small></button>
-        <button class="showroom-chapter" type="button" data-start-chapter="2"><span class="chapter-number">03</span><strong>结构展示</strong><small>展开零件，拖动旋转，滚轮或双指缩放</small></button>
+    <div class="garage-head">
+      <div class="identity"><span class="stripe-mark" aria-hidden="true"></span><h1 id="showroom-menu-title">交子竞速</h1><span class="divider"></span>车辆展厅</div>
+      <a class="menu-drive" href="./drift.html">进入竞速 <span>↗</span></a>
+    </div>
+    <div class="car-tabs" role="group" aria-label="选择车辆">
+      <button type="button" data-car="0" aria-pressed="true">小米 <b>YU7 GT</b></button>
+      <button type="button" data-car="1" aria-pressed="false">法拉利 <b>Purosangue</b></button>
+      <button type="button" data-car="2" aria-pressed="false">尚界 <b>Z7 Ultra</b></button>
+    </div>
+    <div class="garage-bottom">
+      <div class="vehicle-info" aria-live="polite">
+        <div class="type"><strong id="model-label"></strong><span id="powertrain"></span></div>
+        <div class="specs" id="performance" aria-label="实车性能参数"></div>
       </div>
-      <div class="menu-guide"><span>滚动页面：推进章节</span><span>拖动模型：360° 旋转</span><span>一键还原：恢复整车</span></div>
-      <a class="menu-drive" href="./drift.html">驶出展厅 · 成都夜行</a>
+      <div class="garage-footer">
+        <div class="showroom-chapters" role="group" aria-label="选择展厅章节">
+          <button type="button" data-start-chapter="0"><i>01</i> 揭幕</button>
+          <button type="button" data-start-chapter="1"><i>02</i> 车漆</button>
+          <button type="button" data-start-chapter="2"><i>03</i> 结构</button>
+        </div>
+        <span>拖动旋转 · 滚轮或双指缩放</span>
+        <a id="spec-link" target="_blank" rel="noopener">实车参数来源 ↗</a>
+      </div>
     </div>
   </section>
   <div class="bottom">
@@ -92,8 +105,8 @@
     <div class="progress-track"><div class="progress-fill" id="progress"></div></div>
     <button class="scroll-cue" id="scroll-cue" type="button" aria-label="滚动到下一章节"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m6 15 6-6 6 6"/></svg><span>滚动探索</span></button>
   </div>
-  <div id="loading"><div class="loader"><div class="loader-mark">YU7</div><div class="loader-line"></div><p>正在布置发布会灯光</p></div></div>
-  <div id="fallback"><div><h2>无法启动实时 3D</h2><p>请使用支持 WebGL 2 的新版浏览器，并开启硬件加速。你仍可直接打开 drift.html 查看漂移游戏。</p></div></div>
+  <div id="loading"><div class="loader"><div class="loader-mark">交子竞速</div><div class="loader-line"></div><p>正在布置发布会灯光</p></div></div>
+  <div id="fallback"><div><h2>无法启动实时 3D</h2><p>请使用支持 WebGL 2 的新版浏览器，并开启硬件加速。你仍可直接打开 drift.html 进入交子竞速。</p></div></div>
   <script type="module" src="./src/scene.js"></script>
 </body>
 </html>

@@ -1,16 +1,16 @@
-# YU7 光影展厅 · 交子夜行
+# 交子竞速 V2
 
 [![License: MIT](https://img.shields.io/badge/Code-MIT-blue.svg)](LICENSE)
 [![Three.js](https://img.shields.io/badge/Three.js-r180-black)](https://threejs.org/)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-[English](README_EN.md) · [贡献指南](CONTRIBUTING.md) · [素材与许可](CREDITS.md) · [更新日志](CHANGELOG.md)
+[English](README_EN.md) · [贡献指南](CONTRIBUTING.md) · [素材与许可](CREDITS.md) · [更新日志](CHANGELOG.md) · [V2 交接](HANDOFF.md)
 
 ![项目预览](docs/images/social-preview.jpg)
 
-一个以小米 YU7 为主角的实时 3D 网页体验：从发布会式光影展厅，驶入成都金融城夜间环线。展厅与驾驶均使用可交互的 Three.js 场景，不使用预渲染视频替代玩法。
+从实时 3D 展厅选择小米 YU7 GT、法拉利 Purosangue 或尚界 Z7 Ultra，驶入成都金融城城市环线。V2 加入五种天气、四种声浪、数字孪生共驾及带双手转向的驾驶席。
 
-## 在线试玩
+## 已发布的 V1 演示
 
 - [进入 YU7 光影展厅](https://sssvip2025.github.io/yu7-3d-web-experience/)
 - [直接游玩交子夜行](https://sssvip2025.github.io/yu7-3d-web-experience/drift.html)
@@ -28,7 +28,7 @@
 - **结构展示**：零件有序展开，一键平滑还原，支持 360° 旋转和缩放。
 - **发布氛围**：实时光照、车漆高光、地面反射、Bloom 与简洁章节界面。
 
-### 交子夜行
+### 交子竞速
 
 - 交子大道、益州大道、锦城大道、成汉南路组成闭合城市环线。
 - 油门、转向与手刹共同形成可维持侧滑，松开输入后逐渐恢复抓地。
@@ -71,7 +71,9 @@ npm run preview
 | `A D` / `← →` | 转向 |
 | `Space` | 手刹漂移 |
 | `Shift` | 氮气加速 |
-| `C` | 切换追随、车头、漂移视角 |
+| `C` | 切换追随、驾驶席、漂移视角 |
+| `Q / E` | 驾驶席按住左右侧看 |
+| `G / H` | 共驾 / 自动油门 |
 | `R` | 车辆重置 |
 | `Esc` | 暂停 / 继续 |
 | `M` | 静音 / 恢复 |
@@ -89,9 +91,10 @@ npm run preview
 ├── scripts/
 │   ├── fetch-assets.mjs        # 下载缺失的第三方原始模型
 │   ├── optimize-models.mjs     # 生成游戏轻量化 GLB
-│   └── build-drift.mjs         # 生成可直接打开的单文件游戏入口
+│   └── build-drift.mjs         # 生成游戏 HTML 和内嵌脚本
 ├── public/
-│   ├── textures/               # CC0 实拍 PBR 材质
+│   ├── textures/               # PBR 材质与原创幕墙贴图
+│   ├── audio/                  # CC0 声浪采样
 │   ├── models/                 # 本地下载车辆，不入库
 │   └── animations/             # 本地下载人物，不入库
 ├── docs/images/                # README 预览图

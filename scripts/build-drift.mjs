@@ -1,5 +1,5 @@
 import { build } from 'esbuild';
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { copyFile, readFile, writeFile, mkdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -20,6 +20,7 @@ if (!shell.includes('/*__GAME_BUNDLE__*/')) throw new Error('Game shell placehol
 const html = shell.replace('/*__GAME_BUNDLE__*/', () => code);
 await mkdir(resolve(root, 'public'), { recursive: true });
 await Promise.all([
+  copyFile(resolve(root, 'src/game/district.json'),resolve(root, 'public/district.json')),
   writeFile(resolve(root, 'public/drift.html'), html),
   writeFile(resolve(root, 'drift.html'), html),
 ]);

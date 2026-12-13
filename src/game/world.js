@@ -3,8 +3,8 @@ import { createCityscape } from './cityscape.js';
 import { createStreetLife } from './streetlife.js';
 import { loadCityAssets } from './assets.js';
 
-const HX = 180;
-const HZ = 130;
+const HX = 255;
+const HZ = 389;
 const RADIUS = 40;
 export const ROAD_WIDTH = 30;
 const SAMPLE_STEP = 4;
@@ -150,14 +150,16 @@ function lineTube(path, offset, color, radius = .055) {
 }
 
 export async function createWorld(scene) {
-  const assets = await loadCityAssets();
+  const [assets,frontage] = await Promise.all([loadCityAssets(),
+    new THREE.ImageLoader().loadAsync('./textures/jiaozi-night.png').catch(()=>null)])
+  assets.frontage=frontage
   const rand = mulberry32(20261204);
   const path = makeTrackCache.points;
   const world = new THREE.Group();
   scene.add(world);
 
   const ground = new THREE.Mesh(
-    new THREE.PlaneGeometry(1100, 1100).rotateX(-Math.PI / 2),
+    new THREE.PlaneGeometry(2200, 2200).rotateX(-Math.PI / 2),
     new THREE.MeshStandardMaterial({ color: 0x0b1215, roughness: .96 }),
   );
   ground.position.y = -.06;
@@ -172,7 +174,7 @@ export async function createWorld(scene) {
 
   const dashGeometry = new THREE.BoxGeometry(3.8, .025, .16);
   const dashMaterial = new THREE.MeshStandardMaterial({ color: 0xc9ceca, roughness: .7 });
-  const dashCount = Math.floor(path.length / 3) * 2;
+  const dashCount = Math.ceil(path.length / 3) * 2;
   const dashes = new THREE.InstancedMesh(dashGeometry, dashMaterial, dashCount);
   const dummy = new THREE.Object3D();
   let di = 0;
@@ -241,9 +243,9 @@ export async function createWorld(scene) {
 
   const trunkGeo = new THREE.CylinderGeometry(.13, .18, 2.2, 7);
   const trunkMat = new THREE.MeshStandardMaterial({ color: 0x302b24, roughness: .9 });
-  const crownGeo = new THREE.IcosahedronGeometry(1.15, 3);
+  const crownGeo = new THREE.IcosahedronGeometry(1.15, 1);
   const crownMat = new THREE.MeshStandardMaterial({ color: 0x244b39, roughness: .92 });
-  const treeCount = Math.floor(path.length / 10) * 2;
+  const treeCount = Math.ceil(path.length / 10) * 2;
   const trunks = new THREE.InstancedMesh(trunkGeo, trunkMat, treeCount);
   const crowns = new THREE.InstancedMesh(crownGeo, crownMat, treeCount * 3);
   let ti = 0;
@@ -301,6 +303,7 @@ export async function createWorld(scene) {
     stats: streetLife.stats,
     sampleLife: streetLife.sample,
     updateTraffic: streetLife.update,
+    presentTraffic: streetLife.present,
     nearest: (x, z, previous, out) => nearestTrack(x, z, previous, out),
   };
 }

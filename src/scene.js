@@ -8,7 +8,8 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { createCarCover } from './cover.js';
-import { createRealCar } from './real-car.js';
+import { createYU7GT } from './game/yu7-gt.js';
+import { coupe } from './game/garage.js';
 
 const clamp = THREE.MathUtils.clamp;
 const smooth = (a, b, v) => THREE.MathUtils.smoothstep(v, a, b);
@@ -87,7 +88,7 @@ const architecture = new THREE.Group();
 scene.add(architecture);
 const floor = new THREE.Mesh(
   new THREE.CircleGeometry(60, 96).rotateX(-Math.PI / 2),
-  new THREE.MeshStandardMaterial({ color: 0x10141a, metalness: 0.32, roughness: 0.34 }),
+  new THREE.MeshStandardMaterial({ color: 0x131923, metalness: 0.08, roughness: 0.87 }),
 );
 floor.position.y = -0.035;
 floor.receiveShadow = true;
@@ -131,25 +132,47 @@ for (let i = -3; i <= 3; i++) {
   housing.position.set(i * 1.7, 5.68, 0);
   architecture.add(housing);
 }
+// Continuous cyclorama, including the view behind the original camera.
 const rearWall = new THREE.Mesh(
-  new THREE.PlaneGeometry(42, 12),
-  new THREE.MeshStandardMaterial({ color: 0x0e1218, metalness: 0.3, roughness: 0.55 }),
+  new THREE.CylinderGeometry(13, 11, 15, 96, 1, true),
+  new THREE.ShaderMaterial({
+    side: THREE.BackSide,
+    vertexShader: `varying float height;
+      void main(){
+        height = position.y + 7.5;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.);
+      }`,
+    fragmentShader: `varying float height;
+      void main(){
+        vec3 ambient = vec3(.008,.011,.017);
+        float wash = exp(-pow(abs(height-.72)*.59,2.));
+        gl_FragColor = vec4(ambient + vec3(.042,.064,.091)*wash, 1.);
+      }`,
+  }),
 );
-rearWall.position.set(0, 5, -12);
+rearWall.position.y = 7.45;
 architecture.add(rearWall);
 
 async function startShowroom() {
-const car = await createRealCar({
-  paint: 0x8f1028,
+const yu = await createYU7GT({
   detail: true,
   onProgress: (message) => { document.querySelector('.loader p').textContent = message; },
 });
-window.__CAR_DIAGNOSTICS__ = car.diagnostics;
-scene.add(car.group);
+const fleet = [yu, coupe(true), coupe(false)];
+const specs = [
+  ['小米 YU7 GT', '双电机四驱 · 纯电 SUV', '2.92', '300', '1,003', 'PS', '#ff1926', '樱桃红', 'https://ir.mi.com/static-files/3e95bb2c-b5c0-4c11-98ab-fc15c913210c#page=9'],
+  ['法拉利 Purosangue', '6.5 L 自然吸气 V12 · 8 挡双离合', '3.3', '>310', '725', 'cv', '#d81320', '竞速红', 'https://cdn.ferrari.com/cms/network/media/pdf/CS_Ferrari_Purosangue_EN.pdf#page=15'],
+  ['尚界 Z7 Ultra', '双电机四驱 · 纯电轿跑', '3.44', '239/242', '170 + 264', 'kW', '#e22b95', '电光紫粉', 'https://hima.auto/shangjie/z7-z7t/configuration/'],
+];
+let selected = 0, car = yu;
+scene.add(...fleet.map(vehicle => vehicle.group));
 const cover = createCarCover();
 scene.add(cover);
 
 const composer = new EffectComposer(renderer);
+if (renderer.getPixelRatio() < 1.5) {
+  composer.renderTarget1.samples = composer.renderTarget2.samples = 4;
+}
 composer.addPass(new RenderPass(scene, camera));
 const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.20, 0.52, 1.15);
 composer.addPass(bloom);
@@ -185,7 +208,18 @@ const camTarget = new THREE.Vector3();
 const camPosition = new THREE.Vector3();
 function framingScale() {
   const aspect = innerWidth / innerHeight;
-  return aspect < 0.85 ? Math.min(1.85, 0.85 / aspect) : 1;
+  if (aspect <= 1) return Math.min(2.6, 1.09 / aspect);
+  return Math.max(1, 1.93 / aspect);
+}
+function composeChapter() {
+  if (document.body.classList.contains('menu-open')) {
+    camera.clearViewOffset();
+    return;
+  }
+  const portrait = innerWidth <= innerHeight;
+  const x = portrait ? 0 : activeChapter === 2 ? .174 : -.15;
+  const y = portrait ? (activeChapter === 0 ? -.11 : .14) : 0;
+  camera.setViewOffset(innerWidth, innerHeight, x * innerWidth, y * innerHeight, innerWidth, innerHeight);
 }
 function goToChapter(index, local = 0) {
   const i = clamp(index, 0, 2);
@@ -199,11 +233,65 @@ function goToChapter(index, local = 0) {
 function enterShowroom(index = 0, local = 0) {
   document.getElementById('showroom-menu').classList.remove('visible');
   document.body.classList.remove('menu-open');
+  activeChapter = -1;
+  controls.maxDistance = 20;
   goToChapter(index, local);
+}
+function frameMenu() {
+  const aspect = innerWidth / innerHeight;
+  const distance = Math.max(7.7, 8.25 / aspect);
+  controls.maxDistance = distance * 1.75;
+  controls.minDistance = 3.4;
+  camera.position.set(-.636 * distance, .61 + .218 * distance, .74 * distance);
+  controls.target.set(0, .61, 0);
+  composeChapter();
+  controls.update();
 }
 function openMenu() {
   document.getElementById('showroom-menu').classList.add('visible');
   document.body.classList.add('menu-open');
+  controls.enabled = true;
+  renderer.domElement.style.touchAction = 'none';
+  renderer.domElement.style.cursor = 'grab';
+  manualExplode = null;
+  car.setExplode(0);
+  cover.userData.setReveal(1);
+  frameMenu();
+}
+document.getElementById('choose-car').addEventListener('click', openMenu);
+
+function selectCar(index) {
+  selected = index;
+  car = fleet[index];
+  fleet.forEach((vehicle, i) => { vehicle.group.visible = index === i; });
+  document.querySelectorAll('[data-car]').forEach((b,i) => b.setAttribute('aria-pressed',String(index === i)));
+  window.__CAR_DIAGNOSTICS__ = car.diagnostics;
+  const [label, engine, acceleration, speed, power, unit, color, colorName, source] = specs[index];
+  document.getElementById('model-label').textContent = label;
+  document.getElementById('powertrain').textContent = engine;
+  document.getElementById('parts-hint').textContent = index ? '分离车顶、车身与四个车轮。' : '展开覆盖件、座舱与电驱组件。';
+  document.getElementById('spec-link').href = source;
+  const fields = [[acceleration,'s','0–100 km/h'],[speed,'km/h','最高车速'],[power,unit,index === 2 ? '前 / 后电机功率' : '最大马力']];
+  for (const id of ['performance','intro-data']) {
+    document.getElementById(id).innerHTML = fields.map(([value, unit, title]) =>
+      `<div><strong>${value}<small>${unit}</small></strong><span>${title}</span></div>`).join('');
+  }
+  document.querySelectorAll('.drive-link,.menu-drive').forEach(link => { link.href = './drift.html?car=' + index; });
+  const first = document.querySelector('.swatch');
+  first.dataset.color = color;
+  first.dataset.name = colorName;
+  first.setAttribute('aria-label', colorName);
+  first.style.setProperty('--swatch',color);
+  let saved;
+  try { saved = localStorage.getItem(paintKey()); } catch { /* optional */ }
+  const choice = [...document.querySelectorAll('.swatch')].find(b => b.dataset.color === saved) || first;
+  choice.click();
+  car.paintMaterial.color.copy(targetPaint);
+  car.setExplode(0);
+}
+const paintKey = () => selected ? 'jiaozi-paint-' + selected : 'yu7-paint';
+for (const b of document.querySelectorAll('[data-car]')) {
+  b.addEventListener('click', () => selectCar(Number(b.dataset.car)));
 }
 
 function updateScroll() {
@@ -217,16 +305,18 @@ function updateScroll() {
   chapterLocal = clamp((y - section.offsetTop) / Math.max(1, section.offsetHeight - innerHeight), 0, 1);
   if (index !== activeChapter) {
     activeChapter = index;
+    composeChapter();
     sections.forEach((s, i) => s.classList.toggle('active', i === index));
     navButtons.forEach((b, i) => b.setAttribute('aria-current', String(i === index)));
     countEl.textContent = `0${index + 1} / 03`;
-    controls.enabled = index === 2;
+    controls.enabled = index === 2 || document.body.classList.contains('menu-open');
+    renderer.domElement.style.touchAction = controls.enabled ? 'none' : 'pan-y';
     renderer.domElement.style.cursor = index === 2 ? 'grab' : 'default';
     manualCamera = false;
     if (index !== 2) manualExplode = null;
     if (index === 2) {
-      camera.position.set(-6.4 * framingScale(), 3.0, 5.8 * framingScale());
-      controls.target.set(0, 0.9, 0);
+      camera.position.set(-7 * framingScale(), 3.2, 6.6 * framingScale());
+      controls.target.set(0, 1.13, 0);
       controls.update();
     }
   }
@@ -240,7 +330,7 @@ for (const button of document.querySelectorAll('[data-start-chapter]')) {
   button.addEventListener('click', () => enterShowroom(Number(button.dataset.startChapter), 0));
 }
 addEventListener('keydown', (event) => {
-  if (event.code === 'Escape' && document.body.classList.contains('menu-open')) enterShowroom(0, 0);
+  if (event.code === 'Escape' && !document.body.classList.contains('menu-open')) openMenu();
 });
 for (const button of navButtons) {
   button.addEventListener('click', () => {
@@ -256,27 +346,26 @@ for (const button of document.querySelectorAll('.swatch')) {
     targetPaint.set(button.dataset.color);
     document.getElementById('paint-name').textContent = `${button.dataset.name} · 金属清漆`;
     document.querySelectorAll('.swatch').forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
-    try { localStorage.setItem('yu7-paint', button.dataset.color); } catch { /* private browsing */ }
+    try { localStorage.setItem(paintKey(), button.dataset.color); } catch { /* private browsing */ }
   });
 }
-try {
-  const savedPaint = localStorage.getItem('yu7-paint');
-  const savedButton = savedPaint && document.querySelector(`[data-color="${savedPaint}"]`);
-  if (savedButton) savedButton.click();
-} catch { /* storage is optional */ }
+const initial = Number(new URLSearchParams(location.search).get('car'));
+selectCar([0,1,2].includes(initial) ? initial : 0);
+openMenu();
 document.getElementById('explode-btn').addEventListener('click', () => { manualExplode = 1; });
 document.getElementById('assemble-btn').addEventListener('click', () => { manualExplode = 0; });
 controls.addEventListener('start', () => {
   manualCamera = true;
   renderer.domElement.style.cursor = 'grabbing';
 });
-controls.addEventListener('end', () => { renderer.domElement.style.cursor = activeChapter === 2 ? 'grab' : 'default'; });
+controls.addEventListener('end', () => { renderer.domElement.style.cursor = controls.enabled ? 'grab' : 'default'; });
 
 const clock = new THREE.Clock();
 let simTime = 0;
 let paused = false;
 function sample(dt) {
   simTime += dt;
+  if (document.body.classList.contains('menu-open')) { controls.update(); return; }
   if (activeChapter === 0) {
     const p = reducedMotion ? Math.round(chapterLocal * 3) / 3 : chapterLocal;
     introPositions.getPoint(p, camPosition);
@@ -298,8 +387,8 @@ function sample(dt) {
     cover.userData.setReveal(1);
     if (!manualCamera) {
       const scale = framingScale();
-      camPosition.set(-6.4 * scale, 3.0, 5.8 * scale);
-      camTarget.set(0, 0.9, 0);
+      camPosition.set(-7 * scale, 3.2, 6.6 * scale);
+      camTarget.set(0, 1.13, 0);
       camera.position.lerp(camPosition, 1 - Math.exp(-dt * 4));
       controls.target.lerp(camTarget, 1 - Math.exp(-dt * 4));
     }
@@ -314,16 +403,16 @@ function sample(dt) {
 function draw() {
   composer.render();
 }
-let lastMenuDraw = 0;
+let dirty = true;
+controls.addEventListener('change', () => { dirty = true; });
+document.getElementById('showroom-menu').addEventListener('click', () => { dirty = true; });
 renderer.setAnimationLoop((time) => {
   if (document.hidden) { clock.getDelta(); return; }
   const dt = Math.min(clock.getDelta(), 0.05);
   if (!paused) sample(dt);
-  // The selection menu only needs a subtle static backdrop, not full-rate
-  // reflection and bloom rendering while the player reads the instructions.
-  if (!document.body.classList.contains('menu-open') || time - lastMenuDraw > 100) {
+  if (!document.body.classList.contains('menu-open') || dirty) {
     draw();
-    lastMenuDraw = time;
+    dirty = false;
   }
 });
 
@@ -334,12 +423,16 @@ addEventListener('resize', () => {
   composer.setSize(innerWidth, innerHeight);
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.6));
   updateScroll();
+  if (document.body.classList.contains('menu-open')) frameMenu();
+  else composeChapter();
+  dirty = true;
 });
 
 window.__showroom = {
   get state() {
     return {
       chapter: ['intro', 'paint', 'structure'][activeChapter],
+      model: selected,
       local: chapterLocal,
       paint: `#${car.paintMaterial.color.getHexString()}`,
       explode: car.explode,
@@ -355,6 +448,7 @@ window.__showroom = {
   },
 };
 window.__seek = (t) => {
+  if (document.body.classList.contains('menu-open')) enterShowroom(0);
   paused = true;
   const p = clamp(Number(t) / 12, 0, 1);
   scrollTo({ top: p * (document.documentElement.scrollHeight - innerHeight), behavior: 'instant' });

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080d14">
 <link rel="icon" href="data:,">
-<title>交子夜行 · YU7 漂移</title>
+<title>交子竞速 · 三车共驾</title>
 <style>
 :root{color-scheme:dark;--ink:#edf3f7;--muted:#a5b2bd;--cyan:#9ee9ff;--amber:#ffc76a;--red:#ff6c71;--glass:rgba(9,15,22,.78)}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080d14;color:var(--ink);font-family:"Microsoft YaHei","PingFang SC",sans-serif}button,a{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}#game{position:fixed;inset:0}canvas.webgl{display:block;width:100%;height:100%}.vignette{position:fixed;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(3,7,11,.48),transparent 30%),radial-gradient(circle,transparent 52%,rgba(2,5,9,.42))}.hud{position:fixed;inset:0;pointer-events:none;display:none}.hud.visible{display:block}.top-left{position:absolute;left:28px;top:24px}.eyebrow{font-size:10px;letter-spacing:.22em;color:var(--cyan);margin-bottom:6px}.street{font-size:22px;font-weight:600;letter-spacing:.06em}.run-meta{display:flex;gap:20px;margin-top:8px;color:var(--muted);font-size:12px}.run-meta strong{color:var(--ink);font-weight:500;margin-left:5px}.top-right{position:absolute;right:24px;top:22px;display:flex;align-items:flex-start;gap:12px}.icon-btn{pointer-events:auto;width:44px;height:44px;border:1px solid rgba(255,255,255,.2);border-radius:4px;background:var(--glass);color:var(--ink);display:grid;place-items:center;backdrop-filter:blur(12px);transition:background .2s}.icon-btn:hover{background:rgba(37,52,64,.9)}.icon-btn svg{width:18px;height:18px;fill:none;stroke:currentColor}.map-wrap{padding:8px;background:var(--glass);border:1px solid rgba(255,255,255,.14);border-radius:4px;backdrop-filter:blur(12px)}#map{display:block;width:152px;height:112px}.speedo{position:absolute;left:30px;bottom:28px;display:grid;grid-template-columns:auto 130px;gap:8px 20px;align-items:end}.speed-number{font-size:72px;font-weight:300;line-height:.85;letter-spacing:-.06em;font-variant-numeric:tabular-nums}.speed-unit{font-size:11px;letter-spacing:.18em;color:var(--muted);margin-top:12px}.gear{font-size:32px;color:var(--cyan);line-height:1}.gear-label{font-size:10px;color:var(--muted);letter-spacing:.16em;margin-top:8px}.rpm-wrap{padding-bottom:3px}.rpm-label{display:flex;justify-content:space-between;font-size:9px;color:var(--muted);letter-spacing:.12em;margin-bottom:9px}.rpm-track{height:4px;background:rgba(255,255,255,.15);overflow:hidden}.rpm-fill{height:100%;width:0;background:var(--cyan);transform-origin:left;transition:background .15s}.rpm-ticks{display:flex;justify-content:space-between;font-size:9px;color:var(--muted);margin-top:6px}.drift-hud{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);text-align:center;min-width:250px}.drift-label{font-size:11px;letter-spacing:.26em;color:var(--muted)}.drift-score{font-size:28px;font-weight:400;font-variant-numeric:tabular-nums;margin-top:3px}.drift-angle{font-size:11px;color:var(--cyan);height:20px}.wrong-way{position:absolute;left:50%;top:20%;transform:translateX(-50%);font-size:25px;letter-spacing:.2em;color:var(--red);text-shadow:0 2px 20px #000;display:none}.message{position:absolute;left:50%;top:28%;transform:translateX(-50%);font-size:18px;letter-spacing:.14em;text-shadow:0 2px 18px #000;opacity:0;transition:opacity .2s}.controls-note{position:absolute;right:28px;bottom:26px;color:var(--muted);font-size:10px;letter-spacing:.08em;text-align:right;line-height:1.9}
 .overlay{position:fixed;inset:0;z-index:10;display:none;align-items:center;justify-content:center;padding:28px;background:linear-gradient(90deg,rgba(5,10,15,.93),rgba(5,10,15,.48) 60%,rgba(5,10,15,.18));backdrop-filter:blur(3px)}.overlay.visible{display:flex}.panel{width:min(560px,100%);margin-right:min(34vw,420px)}.panel.compact{width:min(430px,100%);margin:0;padding:36px;background:var(--glass);border:1px solid rgba(255,255,255,.16);border-radius:6px;backdrop-filter:blur(18px)}.tag{display:flex;align-items:center;gap:12px;color:var(--cyan);font-size:11px;letter-spacing:.25em;margin-bottom:18px}.tag::before{content:"";width:30px;height:1px;background:currentColor}h1,h2{margin:0;font-weight:500;line-height:1.08;letter-spacing:-.04em}h1{font-size:clamp(52px,7vw,88px)}h2{font-size:40px}.lead{color:var(--muted);font-size:14px;line-height:1.85;max-width:480px;margin:22px 0 26px}.route-names{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:11px;color:var(--ink);margin-bottom:28px}.route-names span{display:flex;align-items:center;gap:7px}.route-names span::before{content:"";width:4px;height:4px;background:var(--cyan);border-radius:50%}.instructions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;margin:24px 0 30px}.instruction{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:12px}kbd{min-width:44px;height:30px;padding:0 9px;border:1px solid rgba(255,255,255,.24);border-bottom-width:2px;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;color:var(--ink);background:rgba(255,255,255,.05);font:11px inherit}.primary{border:1px solid var(--ink);background:var(--ink);color:#0b1118;min-height:50px;padding:0 26px;border-radius:3px;font-size:14px;letter-spacing:.1em;transition:background .2s,transform .2s}.primary:hover{background:var(--cyan);border-color:var(--cyan)}.primary:active{transform:scale(.98)}.secondary{border:1px solid rgba(255,255,255,.24);background:transparent;color:var(--ink);min-height:46px;padding:0 22px;border-radius:3px;font-size:13px;transition:background .2s}.secondary:hover{background:rgba(255,255,255,.08)}.text-btn{border:0;background:transparent;color:var(--muted);padding:12px;font-size:12px;text-decoration:underline;text-underline-offset:4px}.start-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.best{font-size:11px;color:var(--muted);margin-top:22px}.menu-actions{display:grid;gap:10px;margin-top:28px}.result-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin:26px 0}.result-stats div{border-top:1px solid rgba(255,255,255,.18);padding-top:12px}.result-stats span{display:block;font-size:10px;color:var(--muted);letter-spacing:.12em}.result-stats strong{display:block;font-size:26px;font-weight:400;margin-top:4px}.touch{display:none;position:fixed;inset:0;pointer-events:none;z-index:5}.touch-group{position:absolute;bottom:max(22px,env(safe-area-inset-bottom));display:flex;gap:12px;pointer-events:auto}.touch-group.left{left:18px}.touch-group.right{right:18px}.touch-btn{width:58px;height:58px;border:1px solid rgba(255,255,255,.24);border-radius:50%;background:rgba(9,15,22,.58);color:var(--ink);font-size:13px;backdrop-filter:blur(10px);touch-action:none}.touch-btn.active{background:rgba(158,233,255,.32)}#fatal{display:none;position:fixed;inset:0;z-index:30;place-items:center;background:#0b1118;padding:30px;text-align:center}#fatal p{color:var(--muted);max-width:480px}
@@ -14,15 +14,76 @@
 @media(max-aspect-ratio:3/4){.overlay{align-items:flex-end;padding:46px 48px max(58px,env(safe-area-inset-bottom));background:linear-gradient(0deg,rgba(5,10,15,.98),rgba(5,10,15,.82) 62%,rgba(5,10,15,.18))}.panel{width:100%;margin:0}.panel h1{font-size:78px}.lead{font-size:15px;line-height:1.8;margin:20px 0 24px}.tag{font-size:11px}.route-names{font-size:12px;gap:10px 18px;margin-bottom:22px}.instructions{gap:14px 28px;margin:22px 0 28px}.instruction{font-size:13px;gap:12px}kbd{height:34px;min-width:50px;font-size:12px}.primary{min-height:54px;font-size:15px}.best{font-size:12px;line-height:1.7}.panel.compact{margin:auto;padding:38px}.panel.compact h2{font-size:44px}.top-left{left:36px;top:32px;right:36px}.street{font-size:25px}.eyebrow{font-size:11px}.run-meta{gap:18px;font-size:13px;margin-top:10px}.top-right{right:32px;top:174px;gap:10px}.map-wrap{display:block;padding:7px}#map{width:120px;height:96px}.speedo{left:38px;bottom:170px;grid-template-columns:auto 76px;gap:10px 18px}.speed-number{font-size:76px}.speed-unit{font-size:12px}.gear{font-size:34px}.rpm-wrap{width:245px}.rpm-label,.rpm-ticks{font-size:10px}.drift-hud{left:auto;right:38px;bottom:184px;transform:none;min-width:180px;text-align:right}.drift-label{font-size:12px}.drift-score{font-size:32px}.drift-angle{font-size:12px}.nitro-wrap{right:38px;bottom:108px;width:220px}.controls-note{display:none}.wrong-way{top:24%;font-size:28px}.message{top:31%;width:80%;text-align:center;font-size:20px}.touch-group{bottom:max(26px,env(safe-area-inset-bottom));gap:10px}.touch-group.left{left:28px}.touch-group.right{right:28px}.touch-btn{width:62px;height:62px;font-size:14px}.touch-group.right{display:grid;grid-template-columns:repeat(2,62px)}}
 @media(max-aspect-ratio:3/4) and (max-height:800px){.overlay{padding:28px 30px 36px}.panel h1{font-size:58px}.lead{font-size:13px;margin:14px 0}.instructions{margin:16px 0;gap:8px 18px}.speedo{bottom:142px}.drift-hud{bottom:154px}.nitro-wrap{bottom:92px}.top-right{top:158px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#fleet{display:flex;gap:6px;margin:16px 0 10px}#fleet button,#pilot{background:#111e2aeb;color:#c3d9e5;border:1px solid #486070;border-radius:9px;padding:11px;cursor:pointer;font:600 14px system-ui}
+#fleet [aria-pressed=true],#pilot.on{color:#08151c;background:#a4f4eb;border-color:transparent}
+#spec{color:#ffe1a2;font-size:14px;line-height:1.8}.coach{font-size:12px;color:#bbd5df;margin:7px 0 16px;max-width:400px}
+#pilot{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:6;pointer-events:auto;white-space:nowrap;font-size:12px}
+#title-screen{backdrop-filter:none;background:linear-gradient(90deg,#040b12ec,transparent 75%);overflow:auto;align-items:safe center}
+@media(max-width:720px),(max-height:540px){#fleet button{font-size:12px;padding:8px}#pilot{top:25%;font-size:10px;padding:6px}#title-screen .instructions{display:none}#spec{font-size:12px}.coach{max-width:310px}}
+@media(max-aspect-ratio:1/1){#title-screen{background:linear-gradient(0deg,#040b12f2,transparent);align-items:flex-end}#title-screen .panel{margin:0}#title-screen .instructions{display:none}}
+@media(max-width:540px){#game-title{font-size:min(15vw,64px);white-space:nowrap}#title-screen .tag{letter-spacing:.08em;font-size:10px}#fleet button{padding-inline:1.6vw}}
+#twin{position:fixed;z-index:5;left:2.2vw;top:24%;width:min(21vw,32vh,260px);pointer-events:none;border-radius:16px;border:1px solid #61f4d875;box-shadow:0 12px 44px #03142188}
+.seated .controls-note,.seated .drift-hud,.seated .speedo{display:none}
+.seated .nitro-wrap{bottom:4%}
+.guided .map-wrap{visibility:hidden}
+.guided #twin{left:auto;right:2vw;top:15%}
+.guided.seated #twin{width:min(17vw,29vh);top:37%}
+@media(max-width:700px){.guided #twin,.guided.seated #twin{top:13%;width:min(35vw,26vh)}#pilot{top:31%;left:20%}}
+@media(max-aspect-ratio:3/4){
+.hud .top-right{right:12px;top:16px;gap:5px}
+.hud .icon-btn{width:34px;height:34px}
+.hud .top-left{left:14px;top:14px}
+.hud .street{font-size:21px}
+.hud .run-meta{font-size:10px;gap:5px}
+#pilot{top:12%;left:14px;transform:none}
+.guided #twin,.guided.seated #twin{top:12%;right:10px;width:32vw}
+.start-actions{gap:10px;flex-wrap:wrap}
+.start-actions .primary{padding:12px 17px;min-width:0}
+.start-actions .text-btn{font-size:12px}
+}
+.seated .map-wrap{display:none}
+@media(pointer:coarse){
+  .hud .nitro-wrap,.seated .hud .nitro-wrap{right:50%;transform:translateX(50%);bottom:12px;width:96px;padding:5px 7px}
+  .hud .nitro-label{font-size:9px;letter-spacing:0}
+  .hud .nitro-label span:first-child{font-size:0}
+  .hud .nitro-label span:first-child:before{content:"氮气";font-size:10px}
+}
+@media(pointer:coarse) and (max-width:600px){
+  .hud .nitro-wrap,.seated .hud .nitro-wrap{bottom:auto;top:calc(12% + 44px);right:auto;left:14px;transform:none}
+}
+#conditions{display:grid;gap:6px;margin:12px 0;max-width:400px}
+#conditions [role=group]{display:flex;align-items:center;gap:4px;font-size:12px;color:#adc6d2}
+#conditions select{display:none}
+#conditions button{flex:1;cursor:pointer;white-space:nowrap;background:#0b1b27ed;color:#d7e7ef;border:1px solid #3b5363;border-radius:6px;padding:8px 2px;font:600 13px system-ui;touch-action:manipulation}
+#conditions button[aria-pressed=true]{background:#153938;color:#adfff1;border-color:#70e0cf}
+#conditions button:hover{border-color:#d4fffa}
+@media(max-width:440px){#title-screen{padding-inline:20px}#conditions button{font-size:12px}#pause-screen .panel{padding:16px}}
+@media(max-height:760px){#title-screen .instructions{display:none}#title-screen .panel{padding-top:12px}}
+@media(max-width:520px){#title-screen .coach{margin-bottom:6px}#title-screen .best{margin-top:6px}}
+.license.source{left:151px}
+#pause-screen{overflow:auto;align-items:safe center}
+#cruise{position:fixed;z-index:7;top:62px;left:50%;transform:translateX(-50%);font:600 12px system-ui;padding:7px 13px;border-radius:8px;background:#0c2231ed;color:#d8edf5;border:1px solid #427486;cursor:pointer}
+#cruise[aria-pressed=true]{color:#10222a;background:#ffcf85}
+@media(max-width:700px),(max-height:540px){#cruise{top:calc(25% + 34px);font-size:10px}}
+@media(max-aspect-ratio:3/4){#cruise{top:calc(12% + 88px);left:14px;transform:none}}
+@media(min-width:901px) and (min-aspect-ratio:4/3){.guided.seated #twin{left:2%;top:auto;right:auto;bottom:4%;width:min(15vw,27vh)}}
+@media(max-width:400px){#fleet button{font-size:11px;white-space:nowrap;padding-inline:1vw}#fleet{gap:4px}}
+.purosangue.seated .nitro-wrap{display:none}
+.glance{display:none}
+.seated .touch .glance{display:block;pointer-events:auto;position:absolute;top:52%;width:47px;height:40px;border-radius:12px;font-size:12px}
+.glance[data-key="KeyQ"]{left:10px}
+.glance[data-key="KeyE"]{right:10px}
+@media(max-aspect-ratio:3/4){.seated .touch .glance{top:64%}}
+@media(max-height:480px){.seated .touch .glance{top:42%}}
 </style>
 </head>
 <body>
-<div id="game"></div><div class="vignette"></div><div class="boost-lines"></div>
-<div class="hud" id="hud">
-  <div class="top-left"><div class="eyebrow">成都高新 · 夜间环线</div><div class="street" id="street">交子大道</div><div class="run-meta"><span>圈数<strong id="lap">1 / 3</strong></span><span>名次<strong id="rank">4 / 4</strong></span><span>剩余<strong id="time">03:00</strong></span><span>最佳<strong id="best-hud">--</strong></span></div></div>
+<a class="license" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a><a class="license source" href="./district.json" download>ODbL · 数据</a><div id="game"></div><div class="vignette"></div><div class="boost-lines"></div>
+<button id="pilot" hidden>G · 开启共驾</button><button hidden id="cruise">H · 自动油门</button><canvas hidden id="twin" width="520" height="640" aria-label="共驾数字孪生道路"></canvas><div class="hud" id="hud">
+  <div class="top-left"><div class="eyebrow" id="climate">成都高新</div><div class="street" id="street">交子大道</div><div class="run-meta"><span>圈数<strong id="lap">1 / 3</strong></span><span>名次<strong id="rank">4 / 4</strong></span><span>剩余<strong id="time">06:00</strong></span><span>最佳<strong id="best-hud">--</strong></span></div></div>
   <div class="top-right"><div class="map-wrap"><canvas id="map" width="304" height="224" aria-label="环线小地图"></canvas></div>
     <button class="icon-btn" id="mute-btn" aria-label="静音" title="静音 M"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5ZM15 9c1 1 1 5 0 6M18 6c3 3 3 9 0 12"/></svg></button>
-    <button class="icon-btn" id="pause-btn" aria-label="暂停" title="暂停 Esc"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+    <button class="icon-btn" id="view-btn" title="视角 C" aria-label="切换视角">C</button><button class="icon-btn" id="pause-btn" aria-label="暂停" title="暂停 Esc"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
   </div>
   <div class="speedo"><div><div class="speed-number" id="speed">000</div><div class="speed-unit">公里 / 小时</div></div><div><div class="gear" id="gear">N</div><div class="gear-label">当前挡位</div></div><div class="rpm-wrap" style="grid-column:1/-1"><div class="rpm-label"><span>引擎转速 RPM</span><span id="rpm">900</span></div><div class="rpm-track"><div class="rpm-fill" id="rpm-fill"></div></div><div class="rpm-ticks"><span>0</span><span>2</span><span>4</span><span>6</span><span>8</span></div></div></div>
   <div class="drift-hud"><div class="drift-label">漂移积分</div><div class="drift-score" id="score">000000</div><div class="drift-angle" id="drift-angle">保持抓地</div></div>
@@ -30,15 +91,20 @@
   <div class="wrong-way" id="wrong-way">逆行</div><div class="message" id="message">第 2 圈</div>
   <div class="controls-note">W / S 油门制动　A / D 转向<br>空格 手刹　Shift 氮气　C 视角<br>R 重置　Esc 暂停</div>
 </div>
-<div class="touch" id="touch"><div class="touch-group left"><button class="touch-btn" data-key="KeyA">左转</button><button class="touch-btn" data-key="KeyD">右转</button></div><div class="touch-group right"><button class="touch-btn" data-key="ShiftLeft">氮气</button><button class="touch-btn" data-key="Space">手刹</button><button class="touch-btn" data-key="KeyS">制动</button><button class="touch-btn" data-key="KeyW">油门</button></div></div>
+<div class="touch" id="touch"><button class="touch-btn glance" data-key="KeyQ" aria-label="按住向左看">左看</button><button class="touch-btn glance" data-key="KeyE" aria-label="按住向右看">右看</button><div class="touch-group left"><button class="touch-btn" data-key="KeyA">左转</button><button class="touch-btn" data-key="KeyD">右转</button></div><div class="touch-group right"><button class="touch-btn" data-key="ShiftLeft">氮气</button><button class="touch-btn" data-key="Space">手刹</button><button class="touch-btn" data-key="KeyS">制动</button><button class="touch-btn" data-key="KeyW">油门</button></div></div>
 <section class="overlay visible" id="title-screen" aria-labelledby="game-title"><div class="panel">
-  <div class="tag">YU7 · 成都高新夜间环线</div><h1 id="game-title">交子夜行</h1>
-  <p class="lead">以交子之环、天府双塔和金融城街景为参考的夜间驾驶体验。在四条大道之间与 3 辆对手车完成三圈城市赛，用油门与转向打破抓地，再以手刹延续侧滑。漂移、近失误和尾随对手可积蓄氮气。</p><p class="lead" style="font-size:11px;margin:-14px 0 20px">街景依据公开实景资料艺术化重建，非测绘地图。</p>
-  <div class="route-names"><span>交子大道</span><span>益州大道</span><span>锦城大道</span><span>成汉南路</span></div>
+  <div class="tag">CHENGDU  /  金融城环线 · 2.51 km</div><h1 id="game-title">交子竞速</h1>
+  <div id="fleet"><button>小米 YU7 GT</button><button>Purosangue</button><button>尚界 Z7 Ultra</button></div>
+  <div id="spec"></div>
+  <div id="title-options"><div id="conditions">
+    <div role="group" aria-label="天气">天气<select id="weather" aria-label="天气"></select></div>
+    <div role="group" aria-label="声浪">声浪<select id="engine" aria-label="声浪"><option>F1 高转</option><option>法拉利</option><option>柴油越野</option><option>电驱</option></select></div>
+  </div></div>
+  <div class="coach">G 数字孪生共驾　·　C 驾驶席<br>按住油门共驾，或按 H 自动跟车。制动或转向即可接管。</div>
   <div class="instructions"><div class="instruction"><kbd>W / ↑</kbd>油门</div><div class="instruction"><kbd>S / ↓</kbd>制动 / 倒车</div><div class="instruction"><kbd>A D</kbd>转向</div><div class="instruction"><kbd>空格</kbd>手刹漂移</div><div class="instruction"><kbd>Shift</kbd>氮气加速</div><div class="instruction"><kbd>C</kbd>切换视角</div><div class="instruction"><kbd>R</kbd>车辆重置</div><div class="instruction"><kbd>M</kbd>静音 / 恢复</div></div>
-  <div class="start-actions"><button class="primary" id="start-btn">启动引擎</button><button class="text-btn" id="title-mute">声音：开启</button></div><div class="best" id="best-title">3 辆对手 · 三圈城市赛 · 漂移与近失误可补充氮气</div>
+  <div class="start-actions"><button class="primary" id="start-btn">开始竞速</button><a class="text-btn" href="./index.html">3D 展厅</a><button class="text-btn" id="title-mute">声音：开启</button></div><div class="best" id="best-title">三圈城市赛 · 暂停可切换天气与声浪</div>
 </div></section>
-<section class="overlay" id="pause-screen" aria-labelledby="pause-title"><div class="panel compact"><div class="tag">驾驶已暂停</div><h2 id="pause-title">在夜色中，<br>稍作停留。</h2><div class="menu-actions"><button class="primary" id="resume-btn">继续驾驶</button><button class="secondary" id="restart-btn">重新开始</button><button class="secondary" id="pause-mute">声音：开启</button><a class="text-btn" href="./index.html">返回 3D 展厅</a></div></div></section>
+<section class="overlay" id="pause-screen" aria-labelledby="pause-title"><div class="panel compact"><div class="tag">驾驶已暂停</div><h2 id="pause-title">调整赛况</h2><div id="pause-options"></div><div class="menu-actions"><button class="primary" id="resume-btn">继续驾驶</button><button class="secondary" id="restart-btn">重新开始</button><button class="secondary" id="pause-mute">声音：开启</button><a class="text-btn" href="./index.html">返回 3D 展厅</a></div></div></section>
 <section class="overlay" id="result-screen" aria-labelledby="result-title"><div class="panel compact"><div class="tag" id="result-tag">挑战完成</div><h2 id="result-title">夜色，已被征服。</h2><div class="result-stats"><div><span>最终名次</span><strong id="result-rank">4 / 4</strong></div><div><span>漂移积分</span><strong id="result-score">0</strong></div><div><span>完成圈数</span><strong id="result-laps">0 / 3</strong></div><div><span>近失误</span><strong id="result-near">0</strong></div><div><span>最长连续漂移</span><strong id="result-combo">0 m</strong></div><div><span>碰撞次数</span><strong id="result-collisions">0</strong></div></div><div class="menu-actions"><button class="primary" id="result-restart">再次出发</button><a class="text-btn" href="./index.html">返回 3D 展厅</a></div></div></section>
 <div id="fatal"><div><h2>无法启动 3D 驾驶</h2><p>请使用支持 WebGL 2 的新版浏览器，并在设置中开启硬件加速。</p></div></div>
 <script>/*__GAME_BUNDLE__*/</script>

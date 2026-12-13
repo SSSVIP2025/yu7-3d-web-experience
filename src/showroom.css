@@ -1,0 +1,99 @@
+/* The centre stays transparent to pointer events so OrbitControls receives
+   both single-finger drag and pinch, including over the car reflection. */
+.menu-open main,.menu-open .chapter-nav,.menu-open .topbar,.menu-open .bottom{visibility:hidden}
+.menu-open .vignette{background:linear-gradient(#070a10a6,transparent 26%,transparent 66%,#05070bef)}
+#choose-car{border:0;background:none;padding:6px 0;pointer-events:auto;font-size:14px;letter-spacing:.1em}
+.showroom-menu{display:none;position:fixed;inset:0;z-index:9;padding:max(24px,env(safe-area-inset-top)) 5vw max(24px,env(safe-area-inset-bottom));pointer-events:none}
+.showroom-menu.visible{display:flex;flex-direction:column}
+.showroom-menu :is(a,button){pointer-events:auto}
+.showroom-menu button{border:0;background:none;padding:12px 4px;color:var(--muted);transition:color .18s}
+.showroom-menu button:hover,.showroom-menu a:hover{color:var(--accent)}
+.garage-head,.garage-footer,.vehicle-info,.identity,.car-tabs,.showroom-chapters{display:flex;align-items:center;justify-content:space-between}
+.identity{gap:14px;color:var(--muted);font-size:13px;letter-spacing:.18em}
+.identity h1{font-weight:800;font-size:24px;letter-spacing:.06em;color:white;font-style:italic}
+.stripe-mark{display:inline-block;width:24px;height:20px;transform:skew(-26deg);background:linear-gradient(90deg,#ff5637 30%,transparent 30% 40%,#ff5637 40% 67%,transparent 67% 77%,#ff5637 77%)}
+.divider{width:1px;height:16px;background:#ffffff40}
+.menu-drive{display:flex;align-items:center;gap:20px;font-size:14px;font-weight:700;background:#f7f8fa;color:#10151c;padding:9px 24px;border-radius:4px}
+.menu-drive span{font-size:17px}
+.showroom-menu .menu-drive:hover{background:var(--accent);color:#10151c}
+.car-tabs{align-self:center;gap:clamp(24px,4vw,64px);border-bottom:1px solid #ffffff30;margin-top:2vh}
+.car-tabs button{font-size:13px;letter-spacing:.03em;position:relative}
+.car-tabs button b{font-size:17px;margin-left:4px;font-weight:550}
+.car-tabs [aria-pressed=true]{color:white}
+.car-tabs [aria-pressed=true]::after{position:absolute;inset:auto 0 -1px;content:"";height:2px;background:var(--accent);box-shadow:0 0 12px #92e5ff70}
+.garage-bottom{margin-top:auto}
+.vehicle-info{padding-bottom:3vh}
+.type{display:grid}
+.type strong{font-size:clamp(28px,3.4vw,56px);line-height:1.25;font-style:italic;letter-spacing:-.025em}
+.type span,.garage-footer{font-size:12px;color:var(--muted);letter-spacing:.08em}
+.type span{margin-top:7px}
+#performance{margin:0;gap:4vw;text-align:right}
+#performance strong{font-size:clamp(22px,2.4vw,36px);font-weight:550;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+#performance small{font-size:.53em;letter-spacing:0;margin-left:.36em}
+#performance span{font-size:12px;letter-spacing:.07em}
+.garage-footer{border-top:1px solid var(--line);padding-top:10px}
+.showroom-chapters{gap:3vw}
+.showroom-chapters button{font-size:14px;font-weight:600;color:var(--ink)}
+.showroom-chapters i{font:500 11px Arial;letter-spacing:.07em;color:var(--muted);margin-right:7px}
+#spec-link{padding:8px 0}
+#intro-data{gap:18px;flex-wrap:wrap}
+#intro-data small{margin-left:4px}
+@media(max-width:800px) and (orientation:portrait){
+  .identity{font-size:11px;gap:9px}
+  .identity h1{font-size:18px}
+  .stripe-mark{width:17px;height:15px}
+  .menu-drive{padding:7px 14px;font-size:12px;gap:10px}
+  .car-tabs{align-self:stretch;gap:8px;margin-top:4vh}
+  .car-tabs button{font-size:11px}
+  .car-tabs button b{display:block;font-size:clamp(14px,4vw,17px);margin:0}
+  .type strong{font-size:32px}
+  .vehicle-info{display:block;padding-bottom:2.4vh}
+  #performance{margin-top:2vh;justify-content:space-between;gap:0;text-align:left}
+  #performance span,.garage-footer{font-size:10px}
+  .showroom-chapters i{margin-right:3px;font-size:10px}
+  .showroom-chapters button{font-size:13px}
+  .garage-footer>span{display:none}
+  .sticky{padding:78px 6vw 110px}
+  .chapter .structure-actions{margin-top:15px}
+  .chapter .control-hint{margin-top:10px}
+  .chapter .drive-link{margin-top:9px}
+  .chapter.intro .copy{margin-top:0}
+  #choose-car{text-shadow:0 1px 10px #000, 0 0 5px #000}
+  .chapter h2{font-size:32px}
+  .chapter .subtitle{margin-top:12px}
+  .chapter .kicker{margin-bottom:14px}
+  .chapter .swatches{gap:10px}
+  .chapter .swatch{width:38px;height:38px}
+  .structure .copy,.paint .copy{padding-bottom:0}
+}
+@media(max-height:740px) and (orientation:portrait){
+  .chapter .subtitle,.chapter .kicker{display:none}
+  .chapter h1{font-size:40px}
+  .chapter h2{font-size:26px}
+  .chapter h2 br{display:none}
+  .chapter .paint-tools{margin-top:14px}
+  .bottom{gap:6px;bottom:14px}
+  .sticky{padding-bottom:86px}
+}
+@media(max-height:570px) and (orientation:landscape){
+  .showroom-menu{padding:12px 4vw 5px}
+  .identity{font-size:0;gap:9px}
+  .divider,.garage-footer>span{display:none}
+  .identity h1{font-size:17px}
+  .menu-drive{font-size:12px;padding:4px 11px;gap:9px}
+  .car-tabs{position:absolute;top:9px;gap:1.4vw;margin:0}
+  .car-tabs button{font-size:0}
+  .car-tabs button b{font-size:14px}
+  .type strong{font-size:22px}
+  .type span,#performance span,.garage-footer{font-size:10px;margin:0}
+  #performance strong{font-size:18px}
+  .garage-footer,.vehicle-info{padding:0}
+  .showroom-chapters button{font-size:12px;padding:8px 0}
+  .chapter .sticky{padding:45px 5vw 48px}
+  .chapter h2,.chapter h1{font-size:29px}
+  .chapter .copy{max-width:290px;padding:0}
+  .chapter .kicker,.chapter .subtitle,.chapter .control-hint{display:none}
+  .chapter .drive-link,.chapter .structure-actions,.chapter .paint-tools{margin-top:12px}
+  .topbar{top:9px}
+  .bottom{bottom:6px;gap:1px}
+}
